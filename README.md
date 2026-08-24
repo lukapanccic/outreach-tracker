@@ -29,6 +29,8 @@ plus a few safety rails so a wrong click can't silently lose a day of outreach w
   view counts just reward whatever the algorithm pushed harder.
 - **English / Serbian toggle** — the whole interface switches language from a button
   in the sidebar; your data's language never changes.
+- **Light / dark theme toggle** — same idea, another button in the sidebar; also
+  themes the window's title bar on Windows 10/11.
 - **Undo** — Ctrl+Z reverts the last 30 changes, including anything written to disk.
 - **Confirmation on every destructive action**, with the button focused by default
   set to Cancel on anything dangerous (delete, unpublish, etc).
@@ -41,6 +43,10 @@ plus a few safety rails so a wrong click can't silently lose a day of outreach w
 <tr>
 <td><img src="docs/screenshots/oglasi-en.png" alt="Ads screen" width="440"></td>
 <td><img src="docs/screenshots/raspored-sr.png" alt="Today screen, Serbian" width="440"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/kontakti-en-dark.png" alt="Contacts screen, dark theme" width="440"></td>
+<td><img src="docs/screenshots/oglasi-en-dark.png" alt="Ads screen, dark theme" width="440"></td>
 </tr>
 </table>
 

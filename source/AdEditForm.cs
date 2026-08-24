@@ -23,6 +23,7 @@ public class AdEditForm : Form
         MaximizeBox = MinimizeBox = false;
         BackColor = Theme.PageBg;
         Font = Theme.Body;
+        HandleCreated += (s, e) => Theme.ApplyTitleBar(Handle);
 
         var card = new Card { Dock = DockStyle.Fill, Padding = new Padding(20, 16, 20, 16) };
         var t = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, BackColor = Color.Transparent };

@@ -9,6 +9,8 @@ public partial class MainForm
         var host = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
 
         txtCaption.Font = Theme.Msg;
+        txtCaption.BackColor = Theme.Surface;
+        txtCaption.ForeColor = Theme.Text;
         txtCaption.Dock = DockStyle.Fill;
         txtCaption.TextChanged += (s, e) => { if (!_fillingCap) SetCapDirty(true); };
 
@@ -131,6 +133,8 @@ public partial class MainForm
             TextAlign = ContentAlignment.BottomLeft
         };
         txtAdNotes.Font = Theme.Body;
+        txtAdNotes.BackColor = Theme.Surface;
+        txtAdNotes.ForeColor = Theme.Text;
         var notesWrap = new Card
         { Dock = DockStyle.Fill, Radius = 6, Padding = new Padding(9, 7, 8, 7), Margin = new Padding(0, 4, 0, 0) };
         txtAdNotes.Dock = DockStyle.Fill;

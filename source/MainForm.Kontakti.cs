@@ -21,6 +21,8 @@ public partial class MainForm
         cmbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbFilter.FlatStyle = FlatStyle.Flat;
         cmbFilter.Font = Theme.Body;
+        cmbFilter.BackColor = Theme.Surface;
+        cmbFilter.ForeColor = Theme.Text;
         cmbFilter.Width = 190;
         cmbFilter.Items.Add(Lang.T("contacts.filterAll"));
         cmbFilter.Items.Add(Lang.T("contacts.filterDue"));
@@ -30,6 +32,8 @@ public partial class MainForm
 
         txtSearch.BorderStyle = BorderStyle.None;
         txtSearch.Font = Theme.Body;
+        txtSearch.BackColor = Theme.Surface;
+        txtSearch.ForeColor = Theme.Text;
         txtSearch.PlaceholderText = Lang.T("contacts.searchPlaceholder");
         txtSearch.TextChanged += (s, e) => { if (!_busy) ApplyFilter(); };
 
@@ -103,7 +107,7 @@ public partial class MainForm
                                        : c.IsStalePrepared() ? Theme.WarnSoft
                                        : Theme.Surface;
         row.DefaultCellStyle.SelectionBackColor = c.IsFollowUpDue()
-            ? Color.FromArgb(252, 222, 222) : Theme.AccentSoft;
+            ? Theme.DangerSelected : Theme.AccentSoft;
     }
 
     private (Color fg, Color bg)? ContactPill(DataGridViewCellPaintingEventArgs e)
@@ -114,7 +118,7 @@ public partial class MainForm
         if (name == "Status") return Theme.StatusColors(Lang.StatusCanonical(txt));
         if (name == "Čeka" && e.RowIndex < _view.Count)
             return _view[e.RowIndex].IsFollowUpDue()
-                ? (Theme.Danger, Color.FromArgb(252, 228, 228))
+                ? (Theme.Danger, Theme.DangerSelected)
                 : (Theme.Muted, Theme.NeutralSoft);
         return null;
     }

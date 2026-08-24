@@ -104,8 +104,8 @@ public class FlatBtn : Button
                 bg = _hover ? Theme.NeutralSoft : backdrop;
                 fg = Theme.Muted; br = Color.Transparent; break;
             default:
-                bg = _hover ? Color.FromArgb(248, 249, 250) : Theme.Surface;
-                fg = Theme.Text; br = _hover ? Color.FromArgb(200, 203, 210) : Theme.Border; break;
+                bg = _hover ? Theme.HoverBg : Theme.Surface;
+                fg = Theme.Text; br = _hover ? Theme.HoverBorder : Theme.Border; break;
         }
 
         if (!Enabled) { bg = Theme.NeutralSoft; fg = Theme.Muted; br = Theme.Border; }
@@ -273,6 +273,8 @@ public static class Fields
         };
         inner.Dock = DockStyle.Fill;
         inner.Font = Theme.Body;
+        inner.BackColor = Theme.Surface;
+        inner.ForeColor = Theme.Text;
         c.Controls.Add(inner);
         return c;
     }
@@ -320,6 +322,7 @@ public static class Ask
             BackColor = Theme.Surface,
             Font = Theme.Body
         };
+        f.HandleCreated += (s, e) => Theme.ApplyTitleBar(f.Handle);
 
         f.Controls.Add(new Label
         {
@@ -384,6 +387,8 @@ public class NumField : Card
         Padding = new Padding(8, 5, 8, 5);
         Margin = new Padding(0, 0, 10, 8);
         Box.Font = Theme.Body;
+        Box.BackColor = Theme.Surface;
+        Box.ForeColor = Theme.Text;
         Box.Dock = DockStyle.Fill;
         Box.KeyPress += (s, e) =>
         {

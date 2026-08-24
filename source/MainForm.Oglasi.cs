@@ -71,7 +71,7 @@ public partial class MainForm
         var picCard = new Card { Dock = DockStyle.Fill, Padding = new Padding(10, 10, 10, 4) };
         picAd.Dock = DockStyle.Fill;
         picAd.SizeMode = PictureBoxSizeMode.Zoom;
-        picAd.BackColor = Color.FromArgb(250, 250, 251);
+        picAd.BackColor = Theme.PreviewBg;
 
         var navBar = new TableLayoutPanel
         { Dock = DockStyle.Bottom, Height = 36, ColumnCount = 5, RowCount = 1, BackColor = Color.Transparent };

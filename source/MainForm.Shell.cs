@@ -39,7 +39,7 @@ public partial class MainForm
             nav.Controls.Add(b);
         }
 
-        var footer = new Panel { Dock = DockStyle.Bottom, Height = 116, BackColor = Theme.SidebarBg, Padding = new Padding(14, 0, 14, 14) };
+        var footer = new Panel { Dock = DockStyle.Bottom, Height = 152, BackColor = Theme.SidebarBg, Padding = new Padding(14, 0, 14, 14) };
         lblRoot.Dock = DockStyle.Fill;
         lblRoot.Font = Theme.Tiny;
         lblRoot.ForeColor = Theme.SidebarDim;
@@ -57,7 +57,17 @@ public partial class MainForm
             Close();
         };
 
+        var themeBtn = new FlatBtn(Lang.T(Theme.Mode == ThemeMode.Dark ? "footer.themeLight" : "footer.themeDark"),
+            BtnKind.Dark) { Dock = DockStyle.Top, Height = 32, Margin = new Padding(0, 4, 0, 0) };
+        themeBtn.Click += (s, e) =>
+        {
+            Theme.Set(Theme.Mode == ThemeMode.Dark ? ThemeMode.Light : ThemeMode.Dark);
+            Program.RestartRequested = true;
+            Close();
+        };
+
         footer.Controls.Add(lblRoot);
+        footer.Controls.Add(themeBtn);
         footer.Controls.Add(langBtn);
         footer.Controls.Add(refresh);
 

@@ -26,6 +26,7 @@ public class ContactEditForm : Form
         MaximizeBox = MinimizeBox = false;
         BackColor = Theme.PageBg;
         Font = Theme.Body;
+        HandleCreated += (s, e) => Theme.ApplyTitleBar(Handle);
 
         cmbKanal.Items.AddRange(Contact.Kanali.Select(Lang.KanalDisplay).ToArray());
         cmbStatus.Items.AddRange(Contact.Statuses.Select(Lang.StatusDisplay).ToArray());

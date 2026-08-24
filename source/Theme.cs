@@ -1,34 +1,73 @@
 using System.Drawing.Drawing2D;
 using System.Reflection;
+using System.Runtime.InteropServices;
 
 namespace OutreachTracker;
 
+public enum ThemeMode { Light, Dark }
+
 public static class Theme
 {
-    public static readonly Color SidebarBg     = Color.FromArgb(23, 26, 33);
-    public static readonly Color SidebarHover  = Color.FromArgb(38, 43, 54);
-    public static readonly Color SidebarActive = Color.FromArgb(45, 51, 64);
-    public static readonly Color SidebarText   = Color.FromArgb(150, 157, 170);
-    public static readonly Color SidebarTextOn = Color.White;
-    public static readonly Color SidebarDim    = Color.FromArgb(105, 112, 125);
+    public static ThemeMode Mode { get; private set; } = Load();
+    static bool D => Mode == ThemeMode.Dark;
 
-    public static readonly Color PageBg  = Color.FromArgb(244, 245, 247);
-    public static readonly Color Surface = Color.White;
-    public static readonly Color Border  = Color.FromArgb(226, 228, 233);
-    public static readonly Color Text    = Color.FromArgb(24, 27, 35);
-    public static readonly Color Muted   = Color.FromArgb(112, 119, 132);
+    public static void Set(ThemeMode mode)
+    {
+        Mode = mode;
+        try
+        {
+            var dir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OutreachTracker");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "theme.txt"), mode.ToString());
+        }
+        catch { }
+    }
 
-    public static readonly Color Accent     = Color.FromArgb(79, 70, 229);
-    public static readonly Color AccentSoft = Color.FromArgb(238, 237, 254);
-    public static readonly Color AccentDark = Color.FromArgb(63, 55, 201);
+    static ThemeMode Load()
+    {
+        try
+        {
+            var p = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OutreachTracker", "theme.txt");
+            if (File.Exists(p) && Enum.TryParse<ThemeMode>(File.ReadAllText(p).Trim(), out var m)) return m;
+        }
+        catch { }
+        return ThemeMode.Light;
+    }
 
-    public static readonly Color Danger      = Color.FromArgb(185, 28, 28);
-    public static readonly Color DangerSoft  = Color.FromArgb(254, 241, 241);
-    public static readonly Color Warn        = Color.FromArgb(170, 100, 8);
-    public static readonly Color WarnSoft    = Color.FromArgb(255, 251, 239);
-    public static readonly Color Success     = Color.FromArgb(4, 116, 84);
-    public static readonly Color SuccessSoft = Color.FromArgb(233, 248, 241);
-    public static readonly Color NeutralSoft = Color.FromArgb(238, 240, 243);
+    // Sidebar stays the same dark navy in both modes - it reads fine against either page background.
+    public static Color SidebarBg     => Color.FromArgb(23, 26, 33);
+    public static Color SidebarHover  => Color.FromArgb(38, 43, 54);
+    public static Color SidebarActive => Color.FromArgb(45, 51, 64);
+    public static Color SidebarText   => Color.FromArgb(150, 157, 170);
+    public static Color SidebarTextOn => Color.White;
+    public static Color SidebarDim    => Color.FromArgb(105, 112, 125);
+
+    public static Color PageBg  => D ? Color.FromArgb(17, 18, 21)  : Color.FromArgb(244, 245, 247);
+    public static Color Surface => D ? Color.FromArgb(28, 30, 35)  : Color.White;
+    public static Color Border  => D ? Color.FromArgb(54, 57, 66)  : Color.FromArgb(226, 228, 233);
+    public static Color Text    => D ? Color.FromArgb(230, 231, 235) : Color.FromArgb(24, 27, 35);
+    public static Color Muted   => D ? Color.FromArgb(145, 150, 163) : Color.FromArgb(112, 119, 132);
+    public static Color TextDim => D ? Color.FromArgb(165, 170, 182) : Color.FromArgb(90, 96, 108);
+
+    public static Color Accent     => D ? Color.FromArgb(108, 99, 255) : Color.FromArgb(79, 70, 229);
+    public static Color AccentSoft => D ? Color.FromArgb(40, 38, 66)   : Color.FromArgb(238, 237, 254);
+    public static Color AccentDark => D ? Color.FromArgb(88, 80, 220)  : Color.FromArgb(63, 55, 201);
+
+    public static Color Danger      => D ? Color.FromArgb(239, 83, 80)  : Color.FromArgb(185, 28, 28);
+    public static Color DangerSoft  => D ? Color.FromArgb(58, 28, 28)   : Color.FromArgb(254, 241, 241);
+    public static Color DangerSelected => D ? Color.FromArgb(72, 34, 34) : Color.FromArgb(252, 222, 222);
+    public static Color Warn        => D ? Color.FromArgb(224, 155, 63) : Color.FromArgb(170, 100, 8);
+    public static Color WarnSoft    => D ? Color.FromArgb(54, 43, 20)   : Color.FromArgb(255, 251, 239);
+    public static Color Success     => D ? Color.FromArgb(52, 199, 140) : Color.FromArgb(4, 116, 84);
+    public static Color SuccessSoft => D ? Color.FromArgb(20, 46, 38)   : Color.FromArgb(233, 248, 241);
+    public static Color NeutralSoft => D ? Color.FromArgb(42, 45, 52)   : Color.FromArgb(238, 240, 243);
+
+    public static Color GridLine   => D ? Color.FromArgb(44, 47, 54) : Color.FromArgb(238, 240, 243);
+    public static Color HoverBg    => D ? Color.FromArgb(38, 41, 48) : Color.FromArgb(248, 249, 250);
+    public static Color HoverBorder=> D ? Color.FromArgb(70, 74, 84) : Color.FromArgb(200, 203, 210);
+    public static Color PreviewBg  => D ? Color.FromArgb(24, 26, 31) : Color.FromArgb(250, 250, 251);
 
     public const string FN = "Segoe UI";
     public static readonly Font Body    = new(FN, 9.5f);
@@ -92,7 +131,7 @@ public static class Theme
         "odgovorio"    => (Success, SuccessSoft),
         "gotovo"       => (Success, SuccessSoft),
         "odbio"        => (Muted, NeutralSoft),
-        _              => (Color.FromArgb(90, 96, 108), NeutralSoft),
+        _              => (TextDim, NeutralSoft),
     };
 
     public static void DoubleBuffer(Control c)
@@ -101,13 +140,28 @@ public static class Theme
                        ?.SetValue(c, true, null);
     }
 
+    [DllImport("dwmapi.dll")]
+    static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+    const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+
+    /// Zatamni naslovnu traku prozora da prati temu (Windows 10 1809+ / 11).
+    public static void ApplyTitleBar(IntPtr hwnd)
+    {
+        try
+        {
+            int value = D ? 1 : 0;
+            DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref value, sizeof(int));
+        }
+        catch { }
+    }
+
     public static void StyleGrid(DataGridView g,
         Func<DataGridViewCellPaintingEventArgs, (Color fg, Color bg)?>? pill = null)
     {
         DoubleBuffer(g);
         g.BorderStyle = BorderStyle.None;
         g.BackgroundColor = Surface;
-        g.GridColor = Color.FromArgb(238, 240, 243);
+        g.GridColor = GridLine;
         g.AdvancedCellBorderStyle.All = DataGridViewAdvancedCellBorderStyle.None;
         g.AdvancedCellBorderStyle.Bottom = DataGridViewAdvancedCellBorderStyle.Single;
         g.AdvancedColumnHeadersBorderStyle.All = DataGridViewAdvancedCellBorderStyle.None;
@@ -160,7 +214,7 @@ public static class Theme
                 DrawPill(e.Graphics, e.CellBounds, e.FormattedValue?.ToString() ?? "",
                          pc.Value.fg, pc.Value.bg, SmallB);
 
-            using (var pen = new Pen(Color.FromArgb(238, 240, 243)))
+            using (var pen = new Pen(GridLine))
                 e.Graphics.DrawLine(pen, e.CellBounds.Left, e.CellBounds.Bottom - 1,
                                          e.CellBounds.Right, e.CellBounds.Bottom - 1);
 

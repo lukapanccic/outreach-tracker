@@ -20,10 +20,10 @@ public partial class MainForm : Form
     private readonly Label lblQueueSum = new();
 
     // ---- pregled ----
-    private readonly StatCard scToday = new("Poslato danas");
-    private readonly StatCard scWeek = new("Zadnjih 7 dana");
-    private readonly StatCard scRate = new("Stopa odgovora");
-    private readonly StatCard scDue = new("Follow-up danas");
+    private readonly StatCard scToday = new(Lang.T("dash.sentToday"));
+    private readonly StatCard scWeek = new(Lang.T("dash.last7Days"));
+    private readonly StatCard scRate = new(Lang.T("dash.responseRate"));
+    private readonly StatCard scDue = new(Lang.T("dash.followUpToday"));
     private readonly DataGridView gridDue = new();
     private readonly DataGridView gridStale = new();
     private readonly Label lblDueEmpty = new();
@@ -80,6 +80,7 @@ public partial class MainForm : Form
         Font = Theme.Body;
         KeyPreview = true;
         Theme.DoubleBuffer(this);
+        HandleCreated += (s, e) => Theme.ApplyTitleBar(Handle);
 
         BuildSidebar();
         BuildStatusBar();
