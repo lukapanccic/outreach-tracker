@@ -36,7 +36,7 @@ public class Contact
         if (!string.IsNullOrWhiteSpace(FollowUpSentDate)) return false;
         var sent = SentDateParsed;
         if (sent == null) return false;
-        return (DateTime.Today - sent.Value.Date).Days >= 4;
+        return (DateTime.Today - sent.Value.Date).Days >= Settings.Current.FollowUpDays;
     }
 
     public bool IsStalePrepared()
@@ -44,7 +44,7 @@ public class Contact
         if (Status != "pripremljeno") return false;
         var prep = DatePreparedParsed;
         if (prep == null) return false;
-        return (DateTime.Today - prep.Value.Date).Days >= 2;
+        return (DateTime.Today - prep.Value.Date).Days >= Settings.Current.StaleDays;
     }
 
     public int DaysWaiting()

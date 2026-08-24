@@ -108,6 +108,15 @@ translates what's displayed — `status` and `kanal` are always stored using
 the Serbian values above, in both languages, so scripts never need to care
 which language the app is currently showing.
 
+## Per-machine settings (not part of the shared data)
+
+Language, theme, and the daily/weekly goals and follow-up/stale thresholds
+shown in **Settings** are stored separately in `%AppData%\OutreachTracker\`
+(`lang.txt`, `theme.txt`, `settings.json`), not in `outreach-app\data\`.
+They're a personal preference for the machine the app runs on, not part of
+the shared outreach data — nothing under `outreach-app\data\` depends on
+them.
+
 ### `oglasi.json` — ad performance numbers and publish state
 
 ```json

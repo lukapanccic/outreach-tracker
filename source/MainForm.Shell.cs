@@ -39,7 +39,7 @@ public partial class MainForm
             nav.Controls.Add(b);
         }
 
-        var footer = new Panel { Dock = DockStyle.Bottom, Height = 152, BackColor = Theme.SidebarBg, Padding = new Padding(14, 0, 14, 14) };
+        var footer = new Panel { Dock = DockStyle.Bottom, Height = 188, BackColor = Theme.SidebarBg, Padding = new Padding(14, 0, 14, 14) };
         lblRoot.Dock = DockStyle.Fill;
         lblRoot.Font = Theme.Tiny;
         lblRoot.ForeColor = Theme.SidebarDim;
@@ -48,6 +48,17 @@ public partial class MainForm
 
         var refresh = new FlatBtn(Lang.T("footer.refresh"), BtnKind.Dark) { Dock = DockStyle.Top, Height = 32, Margin = new Padding(0) };
         refresh.Click += (s, e) => Reload();
+
+        var settingsBtn = new FlatBtn(Lang.T("footer.settings"), BtnKind.Dark) { Dock = DockStyle.Top, Height = 32, Margin = new Padding(0, 4, 0, 0) };
+        settingsBtn.Click += (s, e) =>
+        {
+            using var f = new SettingsForm();
+            if (f.ShowDialog(this) == DialogResult.OK)
+            {
+                Reload();
+                Say(Lang.T("settings.saved"));
+            }
+        };
 
         var langBtn = new FlatBtn(Lang.T("footer.lang"), BtnKind.Dark) { Dock = DockStyle.Top, Height = 32, Margin = new Padding(0, 4, 0, 0) };
         langBtn.Click += (s, e) =>
@@ -69,6 +80,7 @@ public partial class MainForm
         footer.Controls.Add(lblRoot);
         footer.Controls.Add(themeBtn);
         footer.Controls.Add(langBtn);
+        footer.Controls.Add(settingsBtn);
         footer.Controls.Add(refresh);
 
         sidebar.Controls.Add(footer);

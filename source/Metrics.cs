@@ -18,8 +18,8 @@ public class Metrics
     /// Pripremljeni pa zaboravljeni. Najstariji prvi.
     public List<Contact> Stale { get; init; } = new();
 
-    public const int DnevniCilj = 10;
-    public const int SedmicniCilj = 50;
+    public static int DnevniCilj => Settings.Current.DailyGoal;
+    public static int SedmicniCilj => Settings.Current.WeeklyGoal;
 
     public static Metrics Compute(IEnumerable<Contact> contacts, DateTime today)
     {
