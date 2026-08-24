@@ -18,8 +18,9 @@ plus a few safety rails so a wrong click can't silently lose a day of outreach w
   automatically from each contact's channel and business type — nothing to schedule
   by hand.
 - **Overview dashboard** — sent today / this week against a daily and weekly goal,
-  response rate, who's waiting for a follow-up, who's been sitting prepared for 2+
-  days without being sent, and a one-line ad summary.
+  response rate, who's waiting for a follow-up, who's been sitting prepared too
+  long without being sent, and a one-line ad summary. Goals and the follow-up /
+  stale thresholds are editable from **Settings** in the sidebar.
 - **Contacts** — a filterable, searchable table with the outreach message shown right
   next to the row. Rows needing a follow-up are highlighted red; stale drafts are
   highlighted yellow.
@@ -29,8 +30,8 @@ plus a few safety rails so a wrong click can't silently lose a day of outreach w
   view counts just reward whatever the algorithm pushed harder.
 - **English / Serbian toggle** — the whole interface switches language from a button
   in the sidebar; your data's language never changes.
-- **Light / dark theme toggle** — same idea, another button in the sidebar; also
-  themes the window's title bar on Windows 10/11.
+- **Light / dark / system theme** — a second button cycles Light → Dark → follow
+  Windows automatically; also themes the window's title bar on Windows 10/11.
 - **Undo** — Ctrl+Z reverts the last 30 changes, including anything written to disk.
 - **Confirmation on every destructive action**, with the button focused by default
   set to Cancel on anything dangerous (delete, unpublish, etc).

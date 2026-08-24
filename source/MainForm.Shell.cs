@@ -68,11 +68,24 @@ public partial class MainForm
             Close();
         };
 
-        var themeBtn = new FlatBtn(Lang.T(Theme.Mode == ThemeMode.Dark ? "footer.themeLight" : "footer.themeDark"),
+        static ThemeMode NextThemeMode(ThemeMode m) => m switch
+        {
+            ThemeMode.Light => ThemeMode.Dark,
+            ThemeMode.Dark => ThemeMode.System,
+            _ => ThemeMode.Light
+        };
+        static string ThemeBtnKey(ThemeMode m) => NextThemeMode(m) switch
+        {
+            ThemeMode.Dark => "footer.themeDark",
+            ThemeMode.System => "footer.themeSystem",
+            _ => "footer.themeLight"
+        };
+
+        var themeBtn = new FlatBtn(Lang.T(ThemeBtnKey(Theme.Mode)),
             BtnKind.Dark) { Dock = DockStyle.Top, Height = 32, Margin = new Padding(0, 4, 0, 0) };
         themeBtn.Click += (s, e) =>
         {
-            Theme.Set(Theme.Mode == ThemeMode.Dark ? ThemeMode.Light : ThemeMode.Dark);
+            Theme.Set(NextThemeMode(Theme.Mode));
             Program.RestartRequested = true;
             Close();
         };

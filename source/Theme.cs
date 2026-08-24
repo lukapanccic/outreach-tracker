@@ -4,12 +4,25 @@ using System.Runtime.InteropServices;
 
 namespace OutreachTracker;
 
-public enum ThemeMode { Light, Dark }
+public enum ThemeMode { Light, Dark, System }
 
 public static class Theme
 {
     public static ThemeMode Mode { get; private set; } = Load();
-    static bool D => Mode == ThemeMode.Dark;
+    static bool D => Mode == ThemeMode.Dark || (Mode == ThemeMode.System && SystemIsDark());
+
+    /// Windows 10 1809+/11: HKCU\...\Personalize\AppsUseLightTheme, 0 = tamna tema za aplikacije.
+    static bool SystemIsDark()
+    {
+        try
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
+                @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            if (key?.GetValue("AppsUseLightTheme") is int v) return v == 0;
+        }
+        catch { }
+        return false;
+    }
 
     public static void Set(ThemeMode mode)
     {
