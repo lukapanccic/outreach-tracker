@@ -1,5 +1,7 @@
 # Outreach Tracker
 
+[![Build](https://github.com/lukapanccic/outreach-tracker/actions/workflows/build.yml/badge.svg)](https://github.com/lukapanccic/outreach-tracker/actions/workflows/build.yml)
+
 A small Windows desktop app for tracking cold outreach (Instagram DMs, calls, emails)
 and Instagram ad performance for a one-person business. It reads and writes plain
 JSON files sitting next to it — no database, no server, no account.
